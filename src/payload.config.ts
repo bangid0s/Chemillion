@@ -101,8 +101,10 @@ export default buildConfig({
     // Vercel's disk is read-only, so uploads go to Vercel Blob there. Without the token, files stay on local disk.
     vercelBlobStorage({
       token: process.env.BLOB_READ_WRITE_TOKEN,
-      collections: { [Media.slug]: true, [InquiryAttachments.slug]: true },
-      // Blobs are public; the random suffix keeps direct URLs to private attachments unguessable. Payload still serves both through its access control.
+      // Website images are public, so pages link straight to the Blob CDN: no server function, database query or
+      // cold start sits between a visitor and a photo. Inquiry attachments stay behind Payload's access control.
+      collections: { [Media.slug]: { disablePayloadAccessControl: true }, [InquiryAttachments.slug]: true },
+      // Blobs are public; the random suffix keeps direct URLs to private attachments unguessable.
       addRandomSuffix: true,
       alwaysInsertFields: true,
     }),

@@ -41,7 +41,15 @@ export const HeroOverlay = () => (
         <stop offset=".55" stopColor="#f3f5f7" stopOpacity=".95" />
         <stop offset="1" stopColor="#e8ecf0" stopOpacity=".72" />
       </linearGradient>
+      {/* A white wash over the photo, brightest behind the mark (centred at 412,105) so the logo stands out,
+          lighter towards the far corner so the photo still reads. */}
+      <radialGradient id="hero-wash" cx="412" cy="105" r="460" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#fff" stopOpacity=".72" />
+        <stop offset=".45" stopColor="#fff" stopOpacity=".5" />
+        <stop offset="1" stopColor="#fff" stopOpacity=".3" />
+      </radialGradient>
     </defs>
+    <path d={HERO_PHOTO} fill="url(#hero-wash)" />
     <path d="M0 0H98L181 102H94Q80 102 70 112Z" fill="url(#hero-band)" />
     <path d={HERO_GLASS} fill="url(#hero-glass)" />
     <path d="M181 102 426 401" stroke="#fff" strokeOpacity=".9" strokeWidth="3.5" fill="none" />

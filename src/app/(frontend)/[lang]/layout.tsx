@@ -21,8 +21,9 @@ const RefreshRouteOnSave = dynamic(() => import('@/components/RefreshRouteOnSave
 const body = Montserrat({ subsets: ['latin'], variable: '--font-body', display: 'swap', weight: 'variable' })
 const heading = Red_Hat_Display({ subsets: ['latin'], variable: '--font-heading', display: 'swap', weight: 'variable' })
 
-// Pages are static and refreshed when an admin publishes. This also releases scheduled news on time.
-export const revalidate = 300
+// Pages are static and re-rendered the moment an admin publishes (see hooks/revalidate.ts). The daily refresh is only a
+// safety net: re-rendering every few minutes woke the server and database for nothing and slowed some visits.
+export const revalidate = 86400
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()

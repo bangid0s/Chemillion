@@ -26,6 +26,8 @@ const nextConfig = {
     qualities: [75, 85],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/_next/static/**' }],
+    // Media Library files are served from Vercel Blob's CDN in production.
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com', pathname: '/**' }],
   },
   // Products, Partners, News and Search were removed; Solutions replaced Products. Old links land on the closest page instead of a 404.
   async redirects() {
