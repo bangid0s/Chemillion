@@ -50,6 +50,9 @@ type CmsImageProps = {
  * `priority` is for the one image a visitor sees first (the hero): it is preloaded from the <head> and fetched ahead of
  * fonts and scripts, which is what makes the page look loaded sooner. Every other image loads lazily as it scrolls in.
  */
+/** Files on Vercel Blob keep their CDN address; anything else on this site is requested by path. */
+const blobUrl = /^https:\/\/[^/]+\.public\.blob\.vercel-storage\.com\//
+
 export const CmsImage = ({ media, sizes, className, priority, eager, fill = true, width, height, quality }: CmsImageProps) => {
   const file = asMedia(media) as Media | null
   if (!file?.url) return null
@@ -59,7 +62,7 @@ export const CmsImage = ({ media, sizes, className, priority, eager, fill = true
   const dimensions = fill ? { fill: true } : { width: width ?? file.width ?? 400, height: height ?? file.height ?? 300 }
   return (
     <Image
-      src={file.url.replace(/^https?:\/\/[^/]+/, '')}
+      src={blobUrl.test(file.url) ? file.url : file.url.replace(/^https?:\/\/[^/]+/, '')}
       alt={file.alt}
       sizes={sizes}
       className={className}
